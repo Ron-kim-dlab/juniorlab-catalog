@@ -1,8 +1,8 @@
 # JuniorLab 7 배포 목록
 
-## 7기 실습 환경 0.4.0
+## 7기 실습 환경과 런처 0.4.1
 
-학생은 [Windows 64비트 설치 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup.msi) 또는 [Mac 런처](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher-Mac.zip)를 받는다. Windows 설치판에는 시리얼 모니터가 들어 있다. 시작 메뉴의 JuniorLab에서 각각 실행한다. 기존 휴대용 실행 파일의 자동 업데이트는 설치판으로 전환하지 않는다.
+학생은 [Windows 64비트 설치 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup.msi) 또는 [Mac 런처](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup-Mac.zip)를 받는다. Windows 설치가 끝나면 바탕화면에 RobotLab 그림이 있는 **JuniorLab Launcher** 바로가기가 생긴다. 시작 메뉴의 JuniorLab에서 런처와 시리얼 모니터를 각각 실행할 수 있다. 이전 버전을 쓰는 경우에도 바로가기를 적용하려면 새 MSI를 한 번 설치한다.
 
 교사는 [미니 PC 서버](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/download/server-v0.4.0/JuniorLabServer.exe)를 켜고 **설치팩 받기**를 눌러 수업 전에 모두 받아 둔다. 미니 PC가 없거나 파일이 누락되면 학생 런처는 GitHub와 Arduino 배포처를 조회한다. 처음부터 인터넷이 없는 교실에서는 미리 받은 설치팩과 런처가 필요하다.
 
@@ -29,7 +29,7 @@ go test ./...
 
 ## 주니어랩 시작하기
 
-[Windows 실행 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher.exe) · [Mac 압축 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher-Mac.zip) · [릴리즈 정보](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest)
+[Windows 실행 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher.exe) · [Mac 압축 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup-Mac.zip) · [릴리즈 정보](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest)
 
 Windows에서는 실행 파일을 열고, Mac에서는 ZIP을 푼 뒤 앱을 연다. 보안 경고가 나타나면 멘토에게 문의한다. 처음 실행할 때 조를 선택하면 문서 폴더의 주니어랩 아래에 자료가 준비된다. 개인 실습은 Workspace/miniAuto에서 한다.
 
