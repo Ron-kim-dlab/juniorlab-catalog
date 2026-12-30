@@ -1,0 +1,20 @@
+{
+  "Release": {
+    "Camp": 7,
+    "Revision": 1,
+    "Tag": "v3.2.2",
+    "Commit": "743abd6e0ee1c886e8984b2220b917da58df56f1",
+    "Expires": "2027-06-30T09:40:42.4622088Z",
+    "Files": {
+      "miniauto.bundle": {
+        "SHA256": "2ba206f3d8a0adaa47e32da3a820ba0eac8a7540606de2dda1c33eb1bd30c641",
+        "Size": 34303
+      },
+      "miniauto.zip": {
+        "SHA256": "e97b255e468af0e589c8b99589a52e10b1daa763ebfad46e86fad82b4de9e3fb",
+        "Size": 50555
+      }
+    }
+  },
+  "Signature": "dVdm2F1Wulcd2uZLff/p+sqCmGWLXtlWGwVIQyjJDAl4b4skjmK/qes9UCF1k0ECfqEBMPWzNOabOGQSJR1uCA=="
+}
