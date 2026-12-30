@@ -1,8 +1,12 @@
 # JuniorLab 7 배포 목록
 
-## 7기 실습 환경과 런처 0.4.1
+## 7기 실습 환경과 런처 0.4.2
 
-학생은 [Windows 64비트 설치 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup.msi) 또는 [Mac 런처](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup-Mac.zip)를 받는다. Windows 설치가 끝나면 바탕화면에 RobotLab 그림이 있는 **JuniorLab Launcher** 바로가기가 생긴다. 시작 메뉴의 JuniorLab에서 런처와 시리얼 모니터를 각각 실행할 수 있다. 이전 버전을 쓰는 경우에도 바로가기를 적용하려면 새 MSI를 한 번 설치한다.
+처음 설치할 때는 [Windows 64비트 설치 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup.msi) 또는 [Mac 런처](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup-Mac.zip)를 받는다. Windows 설치가 끝나면 바탕화면에 RobotLab 그림이 있는 **JuniorLab Launcher** 바로가기가 생긴다. 시작 메뉴의 JuniorLab에서 런처와 시리얼 모니터를 각각 실행할 수 있다.
+
+Windows 설치판을 쓰고 있다면 **업데이트 확인**을 누르고 0.4.2를 받은 뒤 런처를 닫고 다시 연다. 바탕화면과 시작 메뉴의 기본 런처 아이콘도 함께 갱신된다. 직접 지정한 아이콘은 유지한다. Mac에서 Finder 아이콘을 바꾸려면 새 설치용 ZIP을 사용한다.
+
+첫 화면의 **연결 대기**는 정상이다. **A·B·C조 중 우리 조를 선택하면** 교실 미니 PC를 찾는다. 서버가 노트북의 상태를 받으면 **서버 연결됨**과 주소가 표시된다. **서버 미연결**이어도 GitHub, 저장본 또는 내장본으로 수업을 진행할 수 있다. **서버 응답 없음**이 뜨면 교실 Wi-Fi와 서버를 확인한 뒤 **동기화**를 누른다. Windows는 15초마다 연결을 확인한다. Mac은 메뉴를 다시 열거나 **서버 상태 새로고침**을 선택하면 현재 상태가 표시된다.
 
 교사는 [빨간 S 배지가 있는 미니 PC 서버](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/download/server-v0.5.0/JuniorLabServer.exe)를 켜고 **설치팩 받기**를 눌러 수업 전에 모두 받아 둔다. 미니 PC가 없거나 파일이 누락되면 학생 런처는 GitHub와 Arduino 배포처를 조회한다. 처음부터 인터넷이 없는 교실에서는 미리 받은 설치팩과 런처가 필요하다.
 
@@ -39,6 +43,6 @@ go test ./...
 
 Windows에서는 실행 파일을 열고, Mac에서는 ZIP을 푼 뒤 앱을 연다. 보안 경고가 나타나면 멘토에게 문의한다. 처음 실행할 때 조를 선택하면 문서 폴더의 주니어랩 아래에 자료가 준비된다. 개인 실습은 Workspace/miniAuto에서 한다.
 
-런처 v0.3.0부터 새 버전을 자동으로 확인한다. 업데이트를 선택한 뒤 앱을 닫고 같은 실행 파일을 다시 열면 적용된다. 교실 서버를 먼저 찾고 연결되지 않으면 공개 GitHub에서 직접 받는다. 학생 PC에 GitHub 로그인, GitHub CLI 또는 Git 설치가 필요하지 않다.
+런처 0.4.2는 처음 조별 자료를 준비한 뒤 새 버전을 자동으로 확인한다. 조 선택 전에도 **업데이트 확인**을 직접 누를 수 있다. 업데이트를 선택한 뒤 앱을 닫고 같은 실행 파일을 다시 열면 적용된다. 교실 서버를 먼저 찾고 연결되지 않으면 공개 GitHub에서 직접 받는다. 학생 PC에 GitHub 로그인, GitHub CLI 또는 Git 설치가 필요하지 않다.
 
 이 저장소의 최신 정식 릴리즈는 런처 배포에 사용한다. launcher-v로 시작하는 버전 태그에 두 운영체제용 파일과 서명된 launcher.json을 함께 게시한다. launcher-public.hex는 소프트웨어 검증용 공개키다. 수업 자료와 런처는 각각 별도 키로 검증한다.
