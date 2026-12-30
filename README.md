@@ -4,7 +4,9 @@
 
 학생은 [Windows 64비트 설치 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup.msi) 또는 [Mac 런처](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup-Mac.zip)를 받는다. Windows 설치가 끝나면 바탕화면에 RobotLab 그림이 있는 **JuniorLab Launcher** 바로가기가 생긴다. 시작 메뉴의 JuniorLab에서 런처와 시리얼 모니터를 각각 실행할 수 있다. 이전 버전을 쓰는 경우에도 바로가기를 적용하려면 새 MSI를 한 번 설치한다.
 
-교사는 [빨간 S 배지가 있는 미니 PC 서버](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/download/server-v0.4.1/JuniorLabServer.exe)를 켜고 **설치팩 받기**를 눌러 수업 전에 모두 받아 둔다. 미니 PC가 없거나 파일이 누락되면 학생 런처는 GitHub와 Arduino 배포처를 조회한다. 처음부터 인터넷이 없는 교실에서는 미리 받은 설치팩과 런처가 필요하다.
+교사는 [빨간 S 배지가 있는 미니 PC 서버](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/download/server-v0.5.0/JuniorLabServer.exe)를 켜고 **설치팩 받기**를 눌러 수업 전에 모두 받아 둔다. 미니 PC가 없거나 파일이 누락되면 학생 런처는 GitHub와 Arduino 배포처를 조회한다. 처음부터 인터넷이 없는 교실에서는 미리 받은 설치팩과 런처가 필요하다.
+
+서버 0.4.1 이하 버전은 새 실행 파일로 한 번 교체한다. 0.5.0부터 Windows 서버 창이 시작할 때와 15분마다 새 파일을 확인하고 검증해 둔다. 수업이 끝나면 창 아래 **적용 후 재시작**을 누르고 확인한다. 전송 중에는 끝난 뒤 다시 시도한다. 수업 자료와 설치팩은 유지되며 노트북 연결 현황은 초기화된다.
 
 학생은 조 선택 후 **누락 항목 자동 설치**를 누른다. **실습 환경 점검**으로 다시 검사할 수 있다. 실제 보드 연결과 USB 드라이버는 별도로 확인한다. 조별 앱은 [실습팩](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/tag/lab-tools-v0.4.0)에 있고, B조는 CPU용 BFull과 B가 함께 필요하다. Mac은 A조만 지원하며 Python 3.10 이상이 필요하다. Arduino IDE, Chrome, Codex 및 시스템 Python은 자동 설치하지 않는다.
 
@@ -26,6 +28,10 @@ go test ./...
 ## 범위
 
 서버와 런처가 이 모듈을 형제 경로에서 참조한다. 서명 검증으로 자료 변조를 판별한다. 카탈로그는 사용자 인증이나 Windows 코드 서명 기능을 제공하지 않는다. 실습 자료에는 공개가 허가된 코드만 추가한다.
+
+## 서버 배포 경로
+
+`server/stable.json`은 Windows 미니 PC 서버 전용 서명 목록이다. 서버는 내장된 `server-public.hex` 공개키로 확인한 버전에 맞춰 `server-v<버전>` 릴리즈에서 JuniorLabServer.exe를 받는다. 서버 릴리즈는 학생 런처용 Latest와 독립적으로 게시한다.
 
 ## 주니어랩 시작하기
 
