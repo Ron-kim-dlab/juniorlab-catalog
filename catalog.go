@@ -12,8 +12,9 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/http"
+	"net/url"
 	"os"
-	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strings"
@@ -91,39 +92,78 @@ func Accept(old, next Release) error {
 	return nil
 }
 
-// A bounded buffer avoids caching HTML/error bodies or larger-than-approved releases.
-type bounded struct {
-	bytes.Buffer
-	limit int
+const catalogBase = "https://raw.githubusercontent.com/" + Owner + "/juniorlab-catalog/main/"
+const releaseBase = "https://github.com/" + Owner + "/"
+
+var ErrDenied = errors.New("server denied access")
+var ErrNotFound = errors.New("release not found")
+
+// Anonymous, fixed-origin GETs. Never consult gh, Git credentials, cookies or a shell.
+func allowed(u *url.URL) bool {
+	if u.Scheme != "https" || u.User != nil || u.Port() != "" {
+		return false
+	}
+	switch u.Hostname() {
+	case "raw.githubusercontent.com", "github.com", "release-assets.githubusercontent.com", "objects.githubusercontent.com":
+		return true
+	}
+	return false
 }
 
-func (w *bounded) Write(p []byte) (int, error) {
-	if w.Len()+len(p) > w.limit {
-		return 0, errors.New("response too large")
+var publicClient = &http.Client{Timeout: 45 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
+	if len(via) > 4 || !allowed(req.URL) {
+		return ErrDenied
 	}
-	return w.Buffer.Write(p)
-}
-func github(ctx context.Context, limit int, args ...string) ([]byte, error) {
-	ctx, cancel := context.WithTimeout(ctx, 35*time.Second)
-	defer cancel()
-	cmd := exec.CommandContext(ctx, "gh", args...)
-	cmd.Env = append(os.Environ(), "GH_PROMPT_DISABLED=1", "GH_HOST=github.com", "GH_NO_UPDATE_NOTIFIER=1")
-	b := &bounded{limit: limit}
-	cmd.Stdout = b
-	if err := cmd.Run(); err != nil {
-		return nil, fmt.Errorf("GitHub CLI: check gh login, private repository permission and network (%w)", err)
+	return nil
+}}
+
+func get(ctx context.Context, addr string, limit int) ([]byte, error) {
+	req, e := http.NewRequestWithContext(ctx, "GET", addr, nil)
+	if e != nil || !allowed(req.URL) || limit < 1 {
+		return nil, errors.New("invalid download request")
 	}
-	return b.Bytes(), nil
+	req.Header.Set("User-Agent", "JuniorLab/7")
+	req.Header.Set("Accept", "application/octet-stream,application/json,text/plain")
+	resp, e := publicClient.Do(req)
+	if e != nil {
+		// Do not return the temporary signed URL in error messages.
+		var ue *url.Error
+		if errors.As(e, &ue) {
+			return nil, fmt.Errorf("GitHub connection: %w", ue.Err)
+		}
+		return nil, e
+	}
+	defer resp.Body.Close()
+	switch resp.StatusCode {
+	case http.StatusOK:
+	case 401, 403, 451:
+		return nil, ErrDenied
+	case 404:
+		return nil, ErrNotFound
+	default:
+		return nil, fmt.Errorf("GitHub HTTP %d", resp.StatusCode)
+	}
+	if resp.ContentLength > int64(limit) || strings.HasPrefix(strings.ToLower(resp.Header.Get("Content-Type")), "text/html") {
+		return nil, errors.New("unexpected GitHub response")
+	}
+	b, e := io.ReadAll(io.LimitReader(resp.Body, int64(limit)+1))
+	if e != nil {
+		return nil, e
+	}
+	if len(b) == 0 || len(b) > limit {
+		return nil, errors.New("unexpected response size")
+	}
+	return b, nil
 }
 func GetManifest(ctx context.Context) ([]byte, error) {
-	return github(ctx, MaxManifest, "api", "--hostname", "github.com", "repos/"+Owner+"/juniorlab-catalog/contents/camps/7/manifest.json?ref=main", "-H", "Accept: application/vnd.github.raw+json")
+	return get(ctx, catalogBase+"camps/7/manifest.json", MaxManifest)
 }
 func GetAsset(ctx context.Context, r Release, name string) ([]byte, error) {
 	a, ok := r.Files[name]
-	if !ok {
+	if !ok || (name != ZIP && name != Bundle) || !regexp.MustCompile("^v[0-9]+[.][0-9]+[.][0-9]+(-r[0-9]+)?$").MatchString(r.Tag) || a.Size > MaxFile {
 		return nil, errors.New("unknown asset")
 	}
-	b, e := github(ctx, a.Size, "release", "download", r.Tag, "--repo", "github.com/"+Repo, "--pattern", name, "--output", "-")
+	b, e := get(ctx, releaseBase+"miniauto/releases/download/"+r.Tag+"/"+name, a.Size)
 	if e != nil {
 		return nil, e
 	}

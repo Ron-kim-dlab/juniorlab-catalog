@@ -18,3 +18,13 @@ go test ./...
 ## 범위
 
 서버와 런처가 이 모듈을 형제 경로에서 참조한다. 서명 검증으로 자료 변조를 판별한다. 카탈로그는 사용자 인증이나 Windows 코드 서명 기능을 제공하지 않는다. 실습 자료에는 공개가 허가된 코드만 추가한다.
+
+## 주니어랩 시작하기
+
+[Windows 실행 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher.exe) · [Mac 압축 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher-Mac.zip) · [릴리즈 정보](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest)
+
+Windows에서는 실행 파일을 열고, Mac에서는 ZIP을 푼 뒤 앱을 연다. 보안 경고가 나타나면 멘토에게 문의한다. 처음 실행할 때 조를 선택하면 문서 폴더의 주니어랩 아래에 자료가 준비된다. 개인 실습은 Workspace/miniAuto에서 한다.
+
+런처 v0.3.0부터 새 버전을 자동으로 확인한다. 업데이트를 선택한 뒤 앱을 닫고 같은 실행 파일을 다시 열면 적용된다. 교실 서버를 먼저 찾고 연결되지 않으면 공개 GitHub에서 직접 받는다. 학생 PC에 GitHub 로그인, GitHub CLI 또는 Git 설치가 필요하지 않다.
+
+이 저장소의 최신 정식 릴리즈는 런처 배포에 사용한다. launcher-v로 시작하는 버전 태그에 두 운영체제용 파일과 서명된 launcher.json을 함께 게시한다. launcher-public.hex는 소프트웨어 검증용 공개키다. 수업 자료와 런처는 각각 별도 키로 검증한다.
