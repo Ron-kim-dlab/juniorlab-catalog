@@ -63,7 +63,7 @@ func Verify(raw []byte, online bool) (Release, error) {
 		return Release{}, errors.New("catalog signature mismatch")
 	}
 	r := s.Release
-	if r.Camp != 7 || r.Revision < 1 || len(r.Files) != 2 || !regexp.MustCompile("^v[0-9]+[.][0-9]+[.][0-9]+$").MatchString(r.Tag) || !regexp.MustCompile("^[0-9a-f]{40}$").MatchString(r.Commit) {
+	if r.Camp != 7 || r.Revision < 1 || len(r.Files) != 2 || !regexp.MustCompile("^v[0-9]+[.][0-9]+[.][0-9]+(-r[0-9]+)?$").MatchString(r.Tag) || !regexp.MustCompile("^[0-9a-f]{40}$").MatchString(r.Commit) {
 		return Release{}, errors.New("invalid camp, tag or commit")
 	}
 	for _, file := range []string{ZIP, Bundle} {
