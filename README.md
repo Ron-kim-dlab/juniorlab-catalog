@@ -1,5 +1,13 @@
 # JuniorLab 7 배포 목록
 
+## 7기 실습 환경 0.4.0
+
+학생은 [Windows 64비트 설치 파일](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabSetup.msi) 또는 [Mac 런처](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/latest/download/JuniorLabLauncher-Mac.zip)를 받는다. Windows 설치판에는 시리얼 모니터가 들어 있다. 시작 메뉴의 JuniorLab에서 각각 실행한다. 기존 휴대용 실행 파일의 자동 업데이트는 설치판으로 전환하지 않는다.
+
+교사는 [미니 PC 서버](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/download/server-v0.4.0/JuniorLabServer.exe)를 켜고 **설치팩 받기**를 눌러 수업 전에 모두 받아 둔다. 미니 PC가 없거나 파일이 누락되면 학생 런처는 GitHub와 Arduino 배포처를 조회한다. 처음부터 인터넷이 없는 교실에서는 미리 받은 설치팩과 런처가 필요하다.
+
+학생은 조 선택 후 **누락 항목 자동 설치**를 누른다. **실습 환경 점검**으로 다시 검사할 수 있다. 실제 보드 연결과 USB 드라이버는 별도로 확인한다. 조별 앱은 [실습팩](https://github.com/Ron-kim-dlab/juniorlab-catalog/releases/tag/lab-tools-v0.4.0)에 있고, B조는 CPU용 BFull과 B가 함께 필요하다. Mac은 A조만 지원하며 Python 3.10 이상이 필요하다. Arduino IDE, Chrome, Codex 및 시스템 Python은 자동 설치하지 않는다.
+
 camps/7/manifest.json은 miniAuto의 승인 커밋, 태그, ZIP과 Git 번들의 SHA-256 및 최대 크기를 묶어 Ed25519로 서명한다. 공개키만 저장소에 둔다. 개인키는 운영자만 별도 보관한다. 현재 키는 시범 운영용이다.
 
 ## 다음 버전 승인
