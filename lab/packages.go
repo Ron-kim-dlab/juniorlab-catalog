@@ -82,7 +82,7 @@ func external(u *url.URL) bool {
 	return false
 }
 
-var errDenied = errors.New("접근이 차단되었습니다")
+var ErrDenied = errors.New("접근이 차단되었습니다")
 
 func (f File) fetch(ctx context.Context, addr, dst string, lan bool) error {
 	req, e := http.NewRequestWithContext(ctx, "GET", addr, nil)
@@ -90,7 +90,7 @@ func (f File) fetch(ctx context.Context, addr, dst string, lan bool) error {
 		return e
 	}
 	if lan && !local(req.URL) || !lan && !external(req.URL) {
-		return errDenied
+		return ErrDenied
 	}
 	timeout := 20 * time.Second
 	if lan {
@@ -102,21 +102,21 @@ func (f File) fetch(ctx context.Context, addr, dst string, lan bool) error {
 	}
 	client := http.Client{Transport: tr, Timeout: 15 * time.Minute, CheckRedirect: func(r *http.Request, via []*http.Request) error {
 		if lan || len(via) > 5 || !external(r.URL) {
-			return errDenied
+			return ErrDenied
 		}
 		return nil
 	}}
 	req.Header.Set("User-Agent", "JuniorLab/7")
 	r, e := client.Do(req)
 	if e != nil {
-		if errors.Is(e, errDenied) {
-			return errDenied
+		if errors.Is(e, ErrDenied) {
+			return ErrDenied
 		}
 		return errors.New("연결 실패")
 	}
 	defer r.Body.Close()
 	if r.StatusCode == 401 || r.StatusCode == 403 || r.StatusCode == 451 {
-		return errDenied
+		return ErrDenied
 	}
 	if r.StatusCode != 200 {
 		return fmt.Errorf("HTTP %d", r.StatusCode)
@@ -150,9 +150,9 @@ func (f File) Obtain(ctx context.Context, folder, mirror string, online bool) (s
 	if mirror != "" {
 		err = f.fetch(ctx, mirror+Path+f.SHA, dst, true)
 		if err == nil {
-			return dst, "미니 PC", nil
+			return dst, "서버", nil
 		}
-		if errors.Is(err, errDenied) {
+		if errors.Is(err, ErrDenied) {
 			return "", "", err
 		}
 	}

@@ -1,0 +1,62 @@
+{
+  "Release": {
+    "Camp": 7,
+    "Revision": 1,
+    "Tag": "v1.0.0",
+    "Commit": "89b2bf0ddd1a05703f4b553eeaf61a222988478a",
+    "Expires": "2027-07-01T00:27:21.8982845Z",
+    "Files": {
+      "bigeye-guide.bundle": {
+        "SHA256": "71a849572cfc78e9ac5cc215eab29cff6534ebed453347214746d659d2a7439b",
+        "Size": 2203
+      },
+      "bigeye-guide.zip": {
+        "SHA256": "0abeee092dae51fce30f7971e56d4e8743a566474a104a8ae1a7b184cde8de15",
+        "Size": 2494
+      },
+      "lerobot-studio-guide.bundle": {
+        "SHA256": "1cd93a621bfa47f3345397a9d7da01531680496b07882f9097b8111c4ad56d3c",
+        "Size": 2172
+      },
+      "lerobot-studio-guide.zip": {
+        "SHA256": "0f0ab11e1f2151414c6a97d9dbf8f80f8f2ed44a3349ea33cf2112800f302f84",
+        "Size": 2537
+      },
+      "miniauto-guide.bundle": {
+        "SHA256": "5dc28dc1d77663068c28a248781dc631ea664c321400680b7894f55482b60d73",
+        "Size": 2225
+      },
+      "miniauto-guide.zip": {
+        "SHA256": "8db0679789bbfde92cca47b756c90d942e8a952cdd9400be4ce39db73f097e61",
+        "Size": 2534
+      },
+      "robotarm-lab-guide.bundle": {
+        "SHA256": "dbd9832f86d7f42306e312e055d6e0cf25eaeec6fc8a95a26b70445d1be77b06",
+        "Size": 2248
+      },
+      "robotarm-lab-guide.zip": {
+        "SHA256": "192284b6a0a8d5c45307460faf534b4e397bf57968b94d6afebdfd02bffec459",
+        "Size": 2594
+      }
+    },
+    "Guides": {
+      "bigeye-guide": {
+        "Tag": "v1.0.0",
+        "Commit": "e8ac3e352dad0a11e6eaf375c94858d1e72176ec"
+      },
+      "lerobot-studio-guide": {
+        "Tag": "v1.0.0",
+        "Commit": "ca2d9607a8bf5764ed929f02d8b077a4162bd932"
+      },
+      "miniauto-guide": {
+        "Tag": "v1.0.0",
+        "Commit": "89b2bf0ddd1a05703f4b553eeaf61a222988478a"
+      },
+      "robotarm-lab-guide": {
+        "Tag": "v1.0.0",
+        "Commit": "c5622e863cb86415d084286b35b577d3560ff10b"
+      }
+    }
+  },
+  "Signature": "0/zHNhVOq3i0AlqeM5WlPVrtl4QG0jaK1fvUnGlRrzbh0d7+5lahEYgWb8orEVmAGcGVzOnUB9J4sddXvDCQDg=="
+}

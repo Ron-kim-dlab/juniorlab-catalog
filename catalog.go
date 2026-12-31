@@ -44,6 +44,7 @@ type Release struct {
 	Commit   string
 	Expires  time.Time
 	Files    map[string]Asset
+	Guides   map[string]Guide `json:",omitempty"`
 }
 type Signed struct {
 	Release   Release
@@ -54,6 +55,9 @@ func Digest(data []byte) string     { return fmt.Sprintf("%x", sha256.Sum256(dat
 func Describe(b []byte) Asset       { return Asset{Digest(b), len(b)} }
 func (a Asset) Valid(b []byte) bool { return a == Describe(b) }
 func Verify(raw []byte, online bool) (Release, error) {
+	return verify(raw, online, false)
+}
+func verify(raw []byte, online, guides bool) (Release, error) {
 	var s Signed
 	if len(raw) > MaxManifest || json.Unmarshal(raw, &s) != nil {
 		return Release{}, errors.New("invalid manifest")
@@ -64,10 +68,20 @@ func Verify(raw []byte, online bool) (Release, error) {
 		return Release{}, errors.New("catalog signature mismatch")
 	}
 	r := s.Release
-	if r.Camp != 7 || r.Revision < 1 || len(r.Files) != 2 || !regexp.MustCompile("^v[0-9]+[.][0-9]+[.][0-9]+(-r[0-9]+)?$").MatchString(r.Tag) || !regexp.MustCompile("^[0-9a-f]{40}$").MatchString(r.Commit) {
+	names := []string{ZIP, Bundle}
+	if guides {
+		var err error
+		names, err = r.guideFiles()
+		if err != nil {
+			return Release{}, err
+		}
+	} else if r.Guides != nil {
+		return Release{}, errors.New("unexpected guide manifest")
+	}
+	if r.Camp != 7 || r.Revision < 1 || len(r.Files) != len(names) || !regexp.MustCompile("^v[0-9]+[.][0-9]+[.][0-9]+(-r[0-9]+)?$").MatchString(r.Tag) || !regexp.MustCompile("^[0-9a-f]{40}$").MatchString(r.Commit) {
 		return Release{}, errors.New("invalid camp, tag or commit")
 	}
-	for _, file := range []string{ZIP, Bundle} {
+	for _, file := range names {
 		a := r.Files[file]
 		if a.Size <= 0 || a.Size > MaxFile || !regexp.MustCompile("^[0-9a-f]{64}$").MatchString(a.SHA256) {
 			return Release{}, errors.New("invalid asset")
@@ -159,6 +173,9 @@ func GetManifest(ctx context.Context) ([]byte, error) {
 	return get(ctx, catalogBase+"camps/7/manifest.json", MaxManifest)
 }
 func GetAsset(ctx context.Context, r Release, name string) ([]byte, error) {
+	if r.Guides != nil {
+		return getGuide(ctx, r, name)
+	}
 	a, ok := r.Files[name]
 	if !ok || (name != ZIP && name != Bundle) || !regexp.MustCompile("^v[0-9]+[.][0-9]+[.][0-9]+(-r[0-9]+)?$").MatchString(r.Tag) || a.Size > MaxFile {
 		return nil, errors.New("unknown asset")
