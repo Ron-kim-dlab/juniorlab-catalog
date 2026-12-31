@@ -1,12 +1,12 @@
 {
   "Build": {
     "Product": "kr.dlab.juniorlab7.server/windows-amd64/stable/1",
-    "Version": "0.5.0",
-    "Expires": "2027-06-30T15:01:15.3896709Z",
+    "Version": "0.5.1",
+    "Expires": "2027-07-01T01:15:56.3912493Z",
     "Exe": {
-      "SHA256": "1468992ac834490086f530d5e0b95a64b5837a1a95e972fc39da7b3c37572ce7",
-      "Size": 11971072
+      "SHA256": "91db9a8aa1dfc1bebeb8a01d2ec688898b71eb12734bbf8c24528bb796d12e2f",
+      "Size": 12029952
     }
   },
-  "Signature": "dIVlvqNyOlS/tsob88MfS4ruACJsl5gzIcK2KALnTi6ZCxjLHRIL7WMLsEoXuCg/2mpq9N1JzfpxgABJewcQDw=="
+  "Signature": "v0g3LZ5W5AEBtB+QJ61nKFGWrrH8agTtq/9Ja1svmTtHvCPYrZRyYLfBreFcPsDJhMlN1GesdJz67d1npgjoCg=="
 }
