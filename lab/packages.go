@@ -84,7 +84,7 @@ func external(u *url.URL) bool {
 
 var ErrDenied = errors.New("접근이 차단되었습니다")
 
-func (f File) fetch(ctx context.Context, addr, dst string, lan bool) error {
+func (f File) fetch(ctx context.Context, addr, dst string, lan bool, progress func(int64)) error {
 	req, e := http.NewRequestWithContext(ctx, "GET", addr, nil)
 	if e != nil {
 		return e
@@ -129,16 +129,43 @@ func (f File) fetch(ctx context.Context, addr, dst string, lan bool) error {
 		return e
 	}
 	defer os.Remove(w.Name())
-	ok := valid(io.TeeReader(r.Body, w), f)
+	var out io.Writer = w
+	if progress != nil {
+		out = &meter{w: w, show: progress}
+	}
+	ok := valid(io.TeeReader(r.Body, out), f)
 	if e = w.Close(); e != nil {
 		return e
 	}
 	if !ok {
 		return errors.New("설치 파일 무결성 확인 실패")
 	}
+	if progress != nil {
+		progress(f.Size)
+	}
 	return os.Rename(w.Name(), dst)
 }
 func (f File) Obtain(ctx context.Context, folder, mirror string, online bool) (string, string, error) {
+	return f.ObtainProgress(ctx, folder, mirror, online, nil)
+}
+
+type meter struct {
+	w     io.Writer
+	total int64
+	last  time.Time
+	show  func(int64)
+}
+
+func (m *meter) Write(b []byte) (int, error) {
+	n, e := m.w.Write(b)
+	m.total += int64(n)
+	if time.Since(m.last) > 300*time.Millisecond {
+		m.last = time.Now()
+		m.show(m.total)
+	}
+	return n, e
+}
+func (f File) ObtainProgress(ctx context.Context, folder, mirror string, online bool, progress func(int64)) (string, string, error) {
 	dst := filepath.Join(folder, f.Name)
 	if f.Check(dst) {
 		return dst, "저장본", nil
@@ -148,7 +175,7 @@ func (f File) Obtain(ctx context.Context, folder, mirror string, online bool) (s
 	}
 	err := errors.New("설치 파일이 없습니다")
 	if mirror != "" {
-		err = f.fetch(ctx, mirror+Path+f.SHA, dst, true)
+		err = f.fetch(ctx, mirror+Path+f.SHA, dst, true, progress)
 		if err == nil {
 			return dst, "서버", nil
 		}
@@ -157,7 +184,7 @@ func (f File) Obtain(ctx context.Context, folder, mirror string, online bool) (s
 		}
 	}
 	if online && f.URL != "" {
-		err = f.fetch(ctx, f.URL, dst, false)
+		err = f.fetch(ctx, f.URL, dst, false, progress)
 		if err == nil {
 			return dst, "인터넷", nil
 		}
